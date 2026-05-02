@@ -17,6 +17,14 @@
 - Khi hủy/sửa form, dữ liệu nháp được reset sạch hơn.
 - Đăng nhập lại sau khi đã onboarding sẽ vào thẳng app, không nhảy qua onboarding.
 
+## Đã cải thiện trong vòng Ralph loop 02
+
+- Dashboard có thêm chi phí giao lưu trong tháng hiện tại.
+- Dashboard có thêm chi phí trung bình mỗi buổi và số món đang dùng.
+- Thêm mục gợi ý nhanh dựa trên tủ đồ, lịch sử giao lưu và phong độ.
+- Sort lịch sử chi tiêu dùng cách đọc ngày ổn định hơn với input `YYYY-MM-DD`.
+- Chuẩn bị dọn `.DS_Store` khỏi repo trong lần sync tiếp theo.
+
 ## Việc nên làm tiếp theo
 
 1. Chạy build trên máy hoặc Vercel để kiểm tra lại toàn bộ TypeScript/Next.js.

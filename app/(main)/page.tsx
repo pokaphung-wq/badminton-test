@@ -10,10 +10,14 @@ import {
   calculateTotalEquipmentCost, 
   calculateTotalSessionCost,
   generateRecentActivities,
-  calculateSessionStats
+  calculateSessionStats,
+  calculateCurrentMonthSessionCost,
+  calculateAverageSessionCost,
+  countActiveEquipment,
+  generateSmartInsights
 } from '../../lib/calculations';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { Clock } from 'lucide-react';
+import { Clock, Sparkles } from 'lucide-react';
 import { formatDateVi } from '../../lib/date';
 
 export default function OverviewPage() {
@@ -23,6 +27,10 @@ export default function OverviewPage() {
   const equipmentCost = calculateTotalEquipmentCost(equipment);
   const sessionCost = calculateTotalSessionCost(sessions);
   const sessionStats = calculateSessionStats(sessions);
+  const currentMonthSessionCost = calculateCurrentMonthSessionCost(sessions);
+  const averageSessionCost = calculateAverageSessionCost(sessions);
+  const activeEquipmentCount = countActiveEquipment(equipment);
+  const smartInsights = generateSmartInsights(equipment, sessions);
   const recentActivities = generateRecentActivities(equipment, sessions).slice(0, 5);
 
   const formatMoney = (amount: number) => {
@@ -38,8 +46,38 @@ export default function OverviewPage() {
           totalSpending={totalSpending}
           equipmentCost={equipmentCost}
           sessionCost={sessionCost}
+          currentMonthSessionCost={currentMonthSessionCost}
+          averageSessionCost={averageSessionCost}
+          activeEquipmentCount={activeEquipmentCount}
           sessionStats={sessionStats}
         />
+
+        <div className="mt-8">
+          <SectionHeader title="Gợi ý nhanh" />
+          <div className="space-y-3">
+            {smartInsights.map((insight) => {
+              const toneClass = {
+                emerald: 'bg-emerald-50/80 dark:bg-emerald-900/20 border-emerald-100 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-300',
+                indigo: 'bg-indigo-50/80 dark:bg-indigo-900/20 border-indigo-100 dark:border-indigo-800/50 text-indigo-700 dark:text-indigo-300',
+                amber: 'bg-amber-50/80 dark:bg-amber-900/20 border-amber-100 dark:border-amber-800/50 text-amber-700 dark:text-amber-300',
+              }[insight.tone];
+
+              return (
+                <div key={insight.title} className={`rounded-[20px] border p-4 ${toneClass}`}>
+                  <div className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-[12px] bg-white/70 dark:bg-slate-900/40 flex items-center justify-center shrink-0">
+                      <Sparkles size={17} strokeWidth={2.3} />
+                    </div>
+                    <div>
+                      <h4 className="font-extrabold text-[14px] leading-tight mb-1">{insight.title}</h4>
+                      <p className="text-[12px] leading-relaxed opacity-80 font-medium">{insight.body}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
         <div className="mt-8">
           <SectionHeader title="Chi gần đây" />

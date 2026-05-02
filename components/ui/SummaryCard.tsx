@@ -4,6 +4,9 @@ interface SummaryCardProps {
   totalSpending: number;
   equipmentCost: number;
   sessionCost: number;
+  currentMonthSessionCost: number;
+  averageSessionCost: number;
+  activeEquipmentCount: number;
   sessionStats: {
     totalSessions: number;
     countBungNo: number;
@@ -12,7 +15,15 @@ interface SummaryCardProps {
   };
 }
 
-export function SummaryCard({ totalSpending, equipmentCost, sessionCost, sessionStats }: SummaryCardProps) {
+export function SummaryCard({
+  totalSpending,
+  equipmentCost,
+  sessionCost,
+  currentMonthSessionCost,
+  averageSessionCost,
+  activeEquipmentCount,
+  sessionStats
+}: SummaryCardProps) {
   const formatMoney = (amount: number) => {
     return new Intl.NumberFormat('vi-VN').format(amount) + ' đ';
   };
@@ -36,6 +47,21 @@ export function SummaryCard({ totalSpending, equipmentCost, sessionCost, session
         <div className="flex-1 bg-white/10 rounded-2xl p-4 backdrop-blur-md border border-white/20 shadow-sm">
           <p className="text-emerald-100 text-[10px] font-semibold uppercase tracking-widest mb-1.5">Giao lưu</p>
           <p className="font-bold text-[15px] tracking-tight">{formatMoney(sessionCost)}</p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2 relative z-10 mb-5 pb-5 border-b border-white/10">
+        <div className="bg-white/10 rounded-2xl p-3 border border-white/15">
+          <p className="text-emerald-100/70 text-[8px] uppercase tracking-widest font-bold mb-1">Tháng này</p>
+          <p className="font-extrabold text-[12px] leading-tight">{formatMoney(currentMonthSessionCost)}</p>
+        </div>
+        <div className="bg-white/10 rounded-2xl p-3 border border-white/15">
+          <p className="text-emerald-100/70 text-[8px] uppercase tracking-widest font-bold mb-1">TB/buổi</p>
+          <p className="font-extrabold text-[12px] leading-tight">{formatMoney(averageSessionCost)}</p>
+        </div>
+        <div className="bg-white/10 rounded-2xl p-3 border border-white/15">
+          <p className="text-emerald-100/70 text-[8px] uppercase tracking-widest font-bold mb-1">Đang dùng</p>
+          <p className="font-extrabold text-[12px] leading-tight">{activeEquipmentCount} món</p>
         </div>
       </div>
 
